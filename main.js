@@ -489,7 +489,9 @@ const giftButtons = gifts.map((image, index) => {
   button.type = 'button';
   button.setAttribute('aria-label', image.dataset.title);
   button.setAttribute('aria-controls', giftGallery.id);
-  const thumbnail = image.cloneNode();
+  const thumbnail = new Image(240, 320);
+  thumbnail.loading = 'lazy';
+  thumbnail.src = image.dataset.thumb || image.src;
   thumbnail.alt = '';
   button.append(thumbnail);
   button.addEventListener('click', () => scrollGift(index));

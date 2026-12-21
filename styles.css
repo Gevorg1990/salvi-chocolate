@@ -43,6 +43,9 @@ a, button { -webkit-tap-highlight-color: #cfa77030; }
 .skip { position: absolute; left: 1rem; top: -8rem; background: white; padding: .6rem 1rem; z-index: 20; }
 .skip:focus { top: 1rem; }
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* A small edge correction for the scaled catalogue photos and social covers. */
+.hero-photo, .collection-photo img, .inside-crop img, .journal-post img,
+#flavor-list img, .flavor-info img { filter: url(#photo-clarity); }
 .icon { display: inline-block; width: 1.35rem; height: 1.35rem; stroke: currentColor; fill: none; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .eyebrow, .journal-label h2, .visit h3 {
   display: flex;
@@ -396,23 +399,28 @@ html:has(.inside[open]) { overflow: hidden; }
 
 /* Gift boxes */
 .gifts { background: #f0e6d6; padding-block: clamp(3.5rem, 5vw, 6rem); }
-.gift-layout { display: grid; align-items: center; grid-template-columns: 49% minmax(0, 1fr); gap: 8%; }
+.gift-layout { display: grid; align-items: center; grid-template-columns: 49% minmax(0, 1fr); gap: 8%; max-width: 68rem; }
 .gift-gallery {
   display: flex;
+  justify-self: center;
+  min-width: 0;
+  width: 100%;
+  max-width: 60vh;
+  max-width: 60svh;
+  aspect-ratio: 3 / 4;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   background: var(--champagne);
-  aspect-ratio: 1.08;
 }
 .gift-gallery::-webkit-scrollbar { display: none; }
-.gift-gallery img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.gift-gallery img, .gift-options img { width: 100%; height: 100%; object-fit: contain; }
+.gift-gallery img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 .gift-copy h2 { margin: 1rem 0 1.25rem; }
 .gift-copy > p:not([class]) { max-width: 26rem; text-wrap: pretty; }
 .gift-options { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(.5rem, .9vw, 1rem); margin-top: 1.8rem; max-width: 29rem; }
-.gift-options button { min-width: 0; width: 100%; aspect-ratio: 1; outline-offset: 3px; }
-.gift-options img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
+.gift-options button { min-width: 0; width: 100%; aspect-ratio: 3 / 4; outline-offset: 3px; }
 .gift-options [aria-pressed="true"] { outline: 1px solid var(--bronze); }
 .gift-options :focus-visible { outline: 2px solid var(--dark); }
 #gift-caption { color: var(--cocoa); margin: .75rem 0 1rem; font: italic 500 1.35rem/1.35 var(--serif); }
@@ -428,7 +436,6 @@ html:has(.inside[open]) { overflow: hidden; }
   .quick-contact .phone { width: 2.75rem; }
   .quick-contact .phone span, .quick-contact .phone::after { display: none; }
   .gift-layout { gap: 5%; }
-  .gift-gallery { aspect-ratio: .92; }
 }
 @media (max-width: 930px) {
   #flavor-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -47,7 +47,7 @@
         "image": [
           "https://gevorg1990.github.io/salvi-chocolate/assets/chocolate-pour.jpg",
           "https://gevorg1990.github.io/salvi-chocolate/assets/pistachio-fruit.jpg",
-          "https://gevorg1990.github.io/salvi-chocolate/assets/gifts/balloons.webp"
+          "https://gevorg1990.github.io/salvi-chocolate/assets/gifts/balloons.jpg"
         ],
         "logo": "https://gevorg1990.github.io/salvi-chocolate/assets/salvi.svg",
         "telephone": "+17472991916",
@@ -88,13 +88,18 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/cormorant-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/cormorant-italic.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/chocolate-pour.jpg">
-  <link rel="stylesheet" href="styles.css?v=assorted-2">
+  <link rel="stylesheet" href="styles.css?v=photos-3">
   <script src="hours.js" defer></script>
-  <script src="main.js?v=assorted-2" defer></script>
+  <script src="main.js?v=photos-3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <filter id="photo-clarity" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="0 -1 0  -1 14 -1  0 -1 0" divisor="10" preserveAlpha="true"/>
+      </filter>
+    </defs>
     <symbol id="instagram" viewBox="0 0 24 24">
       <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/>
       <circle cx="12" cy="12" r="4.5"/>
@@ -188,8 +193,8 @@
       </div>
       <div class="collection-photo" role="group" aria-roledescription="carousel" aria-label="Collection photos">
         <div id="collection-photos" aria-live="polite" aria-atomic="true">
-          <img id="assorted-photo" data-collection="assorted" src="assets/assorted-chocolates.webp" alt="Almond, pistachio and layered wafer chocolates on a gold tray" width="1080" height="1080" draggable="false">
-          <img id="assorted-crisp" data-collection="assorted" data-detail="crisp" src="assets/crisp-shells.webp" alt="A chocolate cylinder broken open to reveal its golden, crisp filling" width="1080" height="1080" draggable="false" aria-hidden="true">
+          <img id="assorted-photo" data-collection="assorted" src="assets/assorted-chocolates.jpg" alt="Almond, pistachio and layered wafer chocolates on a gold tray" width="1080" height="1080" draggable="false">
+          <img id="assorted-crisp" data-collection="assorted" data-detail="crisp" src="assets/crisp-shells.jpg" alt="A chocolate cylinder broken open to reveal its golden, crisp filling" width="1080" height="1080" draggable="false" aria-hidden="true">
           <img id="fruit-photo" data-collection="fruit" src="assets/pistachio-fruit.jpg" alt="A selection of Salvi chocolates, sliced to reveal whole pistachios and fruit" width="1248" height="1248" draggable="false" aria-hidden="true">
           <img id="fruit-pour" data-collection="fruit" src="assets/chocolate-pour.jpg" alt="Glossy chocolate pouring over a pistachio and fruit center" width="1088" height="1088" draggable="false" aria-hidden="true">
           <img id="season-photo" data-collection="season" src="assets/christmas.jpg" alt="A selection of Salvi’s layered Christmas chocolates" width="1248" height="1248" draggable="false" aria-hidden="true">
@@ -250,7 +255,7 @@
         <ul id="flavor-list">
           <li data-flavors="fruit pistachio">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/cherry-blossom.webp" alt="" width="314" height="166">
+              <img loading="lazy" src="assets/chocolates/cherry-blossom.webp?v=2" alt="" width="314" height="166">
               <span>Cherry Blossom</span>
               <small class="portion">20 g</small>
             </button>
@@ -258,7 +263,7 @@
           </li>
           <li data-flavors="caramel nuts wafer">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/sorrento.webp" alt="" width="354" height="154">
+              <img loading="lazy" src="assets/chocolates/sorrento.webp?v=2" alt="" width="354" height="154">
               <span>Sorrento</span>
               <small class="portion">22 g</small>
             </button>
@@ -266,7 +271,7 @@
           </li>
           <li data-flavors="nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/grand-puramis.webp" alt="" width="382" height="202">
+              <img loading="lazy" src="assets/chocolates/grand-puramis.webp?v=2" alt="" width="382" height="202">
               <span>Grand Puramis</span>
               <small class="portion">27.5 g</small>
             </button>
@@ -274,7 +279,7 @@
           </li>
           <li data-flavors="pistachio wafer nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/giana-pistachio.webp" alt="" width="366" height="182">
+              <img loading="lazy" src="assets/chocolates/giana-pistachio.webp?v=2" alt="" width="366" height="182">
               <span>Giana Pistachio</span>
               <small class="portion">19 g</small>
             </button>
@@ -282,7 +287,7 @@
           </li>
           <li data-flavors="fruit">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/strawberry-tart.webp" alt="" width="450" height="168">
+              <img loading="lazy" src="assets/chocolates/strawberry-tart.webp?v=2" alt="" width="450" height="168">
               <span>Strawberry Tart</span>
               <small class="portion">30 g</small>
             </button>
@@ -290,7 +295,7 @@
           </li>
           <li data-flavors="wafer nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/wafenut.webp" alt="" width="310" height="162">
+              <img loading="lazy" src="assets/chocolates/wafenut.webp?v=2" alt="" width="310" height="162">
               <span>Wafenut</span>
               <small class="portion">12.5 g</small>
             </button>
@@ -298,7 +303,7 @@
           </li>
           <li data-flavors="fruit cream">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/arabiya.webp" alt="" width="390" height="200">
+              <img loading="lazy" src="assets/chocolates/arabiya.webp?v=2" alt="" width="390" height="200">
               <span>Arabiya</span>
               <small class="portion">16 g</small>
             </button>
@@ -306,7 +311,7 @@
           </li>
           <li data-flavors="fruit">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/mendiant-cranberry.webp" alt="" width="314" height="160">
+              <img loading="lazy" src="assets/chocolates/mendiant-cranberry.webp?v=2" alt="" width="314" height="160">
               <span>Mendiant Cranberry</span>
               <small class="portion">12 g</small>
             </button>
@@ -314,7 +319,7 @@
           </li>
           <li data-flavors="pistachio cream">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/pistachio-roll.webp" alt="" width="282" height="150">
+              <img loading="lazy" src="assets/chocolates/pistachio-roll.webp?v=2" alt="" width="282" height="150">
               <span>Pistachio Roll</span>
               <small class="portion">23 g</small>
             </button>
@@ -322,7 +327,7 @@
           </li>
           <li data-flavors="caramel chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/paradise.webp" alt="" width="382" height="220">
+              <img loading="lazy" src="assets/chocolates/paradise.webp?v=2" alt="" width="382" height="220">
               <span>Paradise</span>
               <small class="portion">23 g</small>
             </button>
@@ -330,7 +335,7 @@
           </li>
           <li data-flavors="nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/rochet-hazelnut.webp" alt="" width="342" height="160">
+              <img loading="lazy" src="assets/chocolates/rochet-hazelnut.webp?v=2" alt="" width="342" height="160">
               <span>Rochet Hazelnut</span>
               <small class="portion">16 g</small>
             </button>
@@ -338,7 +343,7 @@
           </li>
           <li data-flavors="fruit">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/fragola.webp" alt="" width="290" height="152">
+              <img loading="lazy" src="assets/chocolates/fragola.webp?v=2" alt="" width="290" height="152">
               <span>Fragola</span>
               <small class="portion">10.5 g</small>
             </button>
@@ -346,7 +351,7 @@
           </li>
           <li data-flavors="pistachio caramel wafer">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/nai.webp" alt="" width="406" height="188">
+              <img loading="lazy" src="assets/chocolates/nai.webp?v=2" alt="" width="406" height="188">
               <span>Nai</span>
               <small class="portion">24 g</small>
             </button>
@@ -354,7 +359,7 @@
           </li>
           <li data-flavors="nuts wafer">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/giana-almond.webp" alt="" width="378" height="168">
+              <img loading="lazy" src="assets/chocolates/giana-almond.webp?v=2" alt="" width="378" height="168">
               <span>Giana Almond</span>
               <small class="portion">19 g</small>
             </button>
@@ -362,7 +367,7 @@
           </li>
           <li data-flavors="wafer cream">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/isla.webp" alt="" width="350" height="200">
+              <img loading="lazy" src="assets/chocolates/isla.webp?v=2" alt="" width="350" height="200">
               <span>Isla</span>
               <small class="portion">27 g</small>
             </button>
@@ -370,7 +375,7 @@
           </li>
           <li data-flavors="fruit">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/orangeade.webp" alt="" width="310" height="172">
+              <img loading="lazy" src="assets/chocolates/orangeade.webp?v=2" alt="" width="310" height="172">
               <span>Orangeade</span>
               <small class="portion">7 g</small>
             </button>
@@ -378,7 +383,7 @@
           </li>
           <li data-flavors="pistachio fruit">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/peacock.webp" alt="" width="330" height="162">
+              <img loading="lazy" src="assets/chocolates/peacock.webp?v=2" alt="" width="330" height="162">
               <span>Peacock</span>
               <small class="portion">20 g</small>
             </button>
@@ -386,7 +391,7 @@
           </li>
           <li data-flavors="cream">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/robusta.webp" alt="" width="300" height="134">
+              <img loading="lazy" src="assets/chocolates/robusta.webp?v=2" alt="" width="300" height="134">
               <span>Robusta</span>
               <small class="portion">11 g</small>
             </button>
@@ -394,7 +399,7 @@
           </li>
           <li data-flavors="nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/uno.webp" alt="" width="300" height="174">
+              <img loading="lazy" src="assets/chocolates/uno.webp?v=2" alt="" width="300" height="174">
               <span>Uno</span>
               <small class="portion">16.5 g</small>
             </button>
@@ -402,7 +407,7 @@
           </li>
           <li data-flavors="fruit cream">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/sunrise.webp" alt="" width="342" height="160">
+              <img loading="lazy" src="assets/chocolates/sunrise.webp?v=2" alt="" width="342" height="160">
               <span>Sunrise</span>
               <small class="portion">13 g</small>
             </button>
@@ -410,7 +415,7 @@
           </li>
           <li data-flavors="chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/paillette.webp" alt="" width="250" height="144">
+              <img loading="lazy" src="assets/chocolates/paillette.webp?v=2" alt="" width="250" height="144">
               <span>Paillette</span>
               <small class="portion">9 g</small>
             </button>
@@ -418,7 +423,7 @@
           </li>
           <li data-flavors="pistachio nuts caramel">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/wallie.webp" alt="" width="380" height="174">
+              <img loading="lazy" src="assets/chocolates/wallie.webp?v=2" alt="" width="380" height="174">
               <span>Wallie</span>
               <small class="portion">35 g</small>
             </button>
@@ -426,14 +431,14 @@
           </li>
           <li data-flavors="fruit chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/mendiant-white.webp" alt="" width="308" height="136">
+              <img loading="lazy" src="assets/chocolates/mendiant-white.webp?v=2" alt="" width="308" height="136">
               <span>Mendiant White</span>
             </button>
             <p>A white chocolate disc with colorful fruit pieces.</p>
           </li>
           <li data-flavors="nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/rochet-almond.webp" alt="" width="474" height="168">
+              <img loading="lazy" src="assets/chocolates/rochet-almond.webp?v=2" alt="" width="474" height="168">
               <span>Rochet Almond</span>
               <small class="portion">16 g</small>
             </button>
@@ -441,7 +446,7 @@
           </li>
           <li data-flavors="chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/brownie-full.webp" alt="" width="360" height="172">
+              <img loading="lazy" src="assets/chocolates/brownie-full.webp?v=2" alt="" width="360" height="172">
               <span>Brownie Cupcake</span>
               <small class="portion">29 g</small>
             </button>
@@ -449,7 +454,7 @@
           </li>
           <li data-flavors="nuts cream">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/sesame.webp" alt="" width="274" height="146">
+              <img loading="lazy" src="assets/chocolates/sesame.webp?v=2" alt="" width="274" height="146">
               <span>Sesame</span>
               <small class="portion">13 g</small>
             </button>
@@ -457,7 +462,7 @@
           </li>
           <li data-flavors="fruit caramel">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/toffee-date.webp" alt="" width="290" height="146">
+              <img loading="lazy" src="assets/chocolates/toffee-date.webp?v=2" alt="" width="290" height="146">
               <span>Toffee Date</span>
               <small class="portion">14 g</small>
             </button>
@@ -465,14 +470,14 @@
           </li>
           <li data-flavors="pistachio">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/rochet-pistachio.webp" alt="" width="386" height="226">
+              <img loading="lazy" src="assets/chocolates/rochet-pistachio.webp?v=2" alt="" width="386" height="226">
               <span>Rochet Pistachio</span>
             </button>
             <p>Whole pistachios in a milk chocolate cluster.</p>
           </li>
           <li data-flavors="chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/lotus.webp" alt="" width="446" height="172">
+              <img loading="lazy" src="assets/chocolates/lotus.webp?v=2" alt="" width="446" height="172">
               <span>Lotus</span>
               <small class="portion">23.5 g</small>
             </button>
@@ -480,7 +485,7 @@
           </li>
           <li data-flavors="nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/amendine.webp" alt="" width="310" height="184">
+              <img loading="lazy" src="assets/chocolates/amendine.webp?v=2" alt="" width="310" height="184">
               <span>Amendine</span>
               <small class="portion">20.5 g</small>
             </button>
@@ -488,7 +493,7 @@
           </li>
           <li data-flavors="cream chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/sunset.webp" alt="" width="262" height="126">
+              <img loading="lazy" src="assets/chocolates/sunset.webp?v=2" alt="" width="262" height="126">
               <span>Sunset</span>
               <small class="portion">8 g</small>
             </button>
@@ -496,7 +501,7 @@
           </li>
           <li data-flavors="caramel">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/tuscany.webp" alt="" width="374" height="172">
+              <img loading="lazy" src="assets/chocolates/tuscany.webp?v=2" alt="" width="374" height="172">
               <span>Tuscany</span>
               <small class="portion">27 g</small>
             </button>
@@ -504,7 +509,7 @@
           </li>
           <li data-flavors="pistachio">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/oriental.webp" alt="" width="302" height="142">
+              <img loading="lazy" src="assets/chocolates/oriental.webp?v=2" alt="" width="302" height="142">
               <span>Oriental</span>
               <small class="portion">10 g</small>
             </button>
@@ -512,7 +517,7 @@
           </li>
           <li data-flavors="nuts wafer">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/almond-wafer-roll.webp" alt="" width="294" height="146">
+              <img loading="lazy" src="assets/chocolates/almond-wafer-roll.webp?v=2" alt="" width="294" height="146">
               <span>Almond Wafer Roll</span>
               <small class="portion">19 g</small>
             </button>
@@ -520,7 +525,7 @@
           </li>
           <li data-flavors="nuts chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/mendiant-almond.webp" alt="" width="302" height="152">
+              <img loading="lazy" src="assets/chocolates/mendiant-almond.webp?v=2" alt="" width="302" height="152">
               <span>Mendiant Almond</span>
               <small class="portion">9.5 g</small>
             </button>
@@ -528,7 +533,7 @@
           </li>
           <li data-flavors="chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/puramis.webp" alt="" width="278" height="176">
+              <img loading="lazy" src="assets/chocolates/puramis.webp?v=2" alt="" width="278" height="176">
               <span>Puramis</span>
               <small class="portion">12.5 g</small>
             </button>
@@ -536,7 +541,7 @@
           </li>
           <li data-flavors="wafer">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/fiore.webp" alt="" width="362" height="164">
+              <img loading="lazy" src="assets/chocolates/fiore.webp?v=2" alt="" width="362" height="164">
               <span>Fiore</span>
               <small class="portion">13 g</small>
             </button>
@@ -544,7 +549,7 @@
           </li>
           <li data-flavors="nuts cream">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/paolo.webp" alt="" width="262" height="134">
+              <img loading="lazy" src="assets/chocolates/paolo.webp?v=2" alt="" width="262" height="134">
               <span>Paolo</span>
               <small class="portion">11 g</small>
             </button>
@@ -552,7 +557,7 @@
           </li>
           <li data-flavors="caramel chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/malty.webp" alt="" width="366" height="146">
+              <img loading="lazy" src="assets/chocolates/malty.webp?v=2" alt="" width="366" height="146">
               <span>Malty</span>
               <small class="portion">19 g</small>
             </button>
@@ -560,7 +565,7 @@
           </li>
           <li data-flavors="cream nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/hazelnut-roll.webp" alt="" width="262" height="200">
+              <img loading="lazy" src="assets/chocolates/hazelnut-roll.webp?v=2" alt="" width="262" height="200">
               <span>Hazelnut Roll</span>
               <small class="portion">22 g</small>
             </button>
@@ -568,7 +573,7 @@
           </li>
           <li data-flavors="chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/leonardo.webp" alt="" width="374" height="146">
+              <img loading="lazy" src="assets/chocolates/leonardo.webp?v=2" alt="" width="374" height="146">
               <span>Leonardo</span>
               <small class="portion">10.5 g</small>
             </button>
@@ -576,7 +581,7 @@
           </li>
           <li data-flavors="chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/cooper.webp" alt="" width="496" height="225">
+              <img loading="lazy" src="assets/chocolates/cooper.webp?v=2" alt="" width="508" height="230">
               <span>Cooper</span>
               <small class="portion">35 g</small>
             </button>
@@ -584,7 +589,7 @@
           </li>
           <li data-flavors="nuts chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/mendiant-nuts.webp" alt="" width="314" height="154">
+              <img loading="lazy" src="assets/chocolates/mendiant-nuts.webp?v=2" alt="" width="314" height="154">
               <span>Mendiant Nuts</span>
               <small class="portion">11 g</small>
             </button>
@@ -592,7 +597,7 @@
           </li>
           <li data-flavors="cream nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/twilight.webp" alt="" width="382" height="196">
+              <img loading="lazy" src="assets/chocolates/twilight.webp?v=2" alt="" width="382" height="196">
               <span>Twilight</span>
               <small class="portion">13.5 g</small>
             </button>
@@ -600,7 +605,7 @@
           </li>
           <li data-flavors="nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/peanut-butter-roll.webp" alt="" width="286" height="188">
+              <img loading="lazy" src="assets/chocolates/peanut-butter-roll.webp?v=2" alt="" width="286" height="188">
               <span>Peanut Butter Roll</span>
               <small class="portion">22 g</small>
             </button>
@@ -608,7 +613,7 @@
           </li>
           <li data-flavors="chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/lalia.webp" alt="" width="306" height="124">
+              <img loading="lazy" src="assets/chocolates/lalia.webp?v=2" alt="" width="306" height="124">
               <span>Lalia</span>
               <small class="portion">15 g</small>
             </button>
@@ -616,7 +621,7 @@
           </li>
           <li data-flavors="chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/brownie-medium.webp" alt="" width="382" height="150">
+              <img loading="lazy" src="assets/chocolates/brownie-medium.webp?v=2" alt="" width="382" height="150">
               <span>Brownie</span>
               <small class="portion">20 g</small>
             </button>
@@ -624,7 +629,7 @@
           </li>
           <li data-flavors="wafer">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/wafer.webp" alt="" width="402" height="168">
+              <img loading="lazy" src="assets/chocolates/wafer.webp?v=2" alt="" width="402" height="168">
               <span>Wafer</span>
               <small class="portion">17 g</small>
             </button>
@@ -632,7 +637,7 @@
           </li>
           <li data-flavors="cream chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/claris.webp" alt="" width="322" height="146">
+              <img loading="lazy" src="assets/chocolates/claris.webp?v=2" alt="" width="322" height="146">
               <span>Claris</span>
               <small class="portion">15 g</small>
             </button>
@@ -640,7 +645,7 @@
           </li>
           <li data-flavors="nuts chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/twins.webp" alt="" width="344" height="162">
+              <img loading="lazy" src="assets/chocolates/twins.webp?v=2" alt="" width="344" height="162">
               <span>Twins</span>
               <small class="portion">19 g</small>
             </button>
@@ -648,7 +653,7 @@
           </li>
           <li data-flavors="nuts">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/molie.webp" alt="" width="410" height="166">
+              <img loading="lazy" src="assets/chocolates/molie.webp?v=2" alt="" width="410" height="166">
               <span>Molie</span>
               <small class="portion">30 g</small>
             </button>
@@ -656,7 +661,7 @@
           </li>
           <li data-flavors="chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/brownie-small.webp" alt="" width="306" height="136">
+              <img loading="lazy" src="assets/chocolates/brownie-small.webp?v=2" alt="" width="306" height="136">
               <span>Mini Brownie</span>
               <small class="portion">14.5 g</small>
             </button>
@@ -664,7 +669,7 @@
           </li>
           <li data-flavors="nuts chocolate">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/nut-square.webp" alt="" width="438" height="192">
+              <img loading="lazy" src="assets/chocolates/nut-square.webp?v=2" alt="" width="438" height="192">
               <span>Chocolate Nut Square</span>
               <small class="portion">31 g</small>
             </button>
@@ -672,7 +677,7 @@
           </li>
           <li data-flavors="caramel wafer">
             <button type="button" aria-haspopup="dialog" aria-controls="flavor-view">
-              <img loading="lazy" src="assets/chocolates/caramela.webp" alt="" width="496" height="280">
+              <img loading="lazy" src="assets/chocolates/caramela.webp?v=2" alt="" width="1300" height="732">
               <span>Caramela</span>
               <small class="portion">20.5 g</small>
             </button>
@@ -706,12 +711,18 @@
     <section id="gifts" class="gifts" aria-labelledby="gift-title">
       <div class="wrap gift-layout">
         <div class="gift-gallery" id="gift-photos" role="group" aria-label="Gift box photos" aria-roledescription="carousel" tabindex="0">
-          <img loading="lazy" src="assets/gifts/balloons.webp" width="1086" height="1126" alt="A teddy bear and hot air balloons in a trunk of copper and gold wrapped chocolates." data-title="Balloon Adventure" draggable="false">
-          <img loading="lazy" src="assets/gifts/carousel.webp" width="1200" height="1210" alt="A carousel with pearl details above blue and gold wrapped chocolates." data-title="Golden Carousel" draggable="false">
-          <img loading="lazy" src="assets/gifts/lemonade.webp" width="752" height="752" alt="A rocking horse and a pink lemonade stand with pastel chocolates." data-title="Pink Lemonade" draggable="false">
-          <img loading="lazy" src="assets/gifts/travel.webp" width="1080" height="1080" alt="Miniature suitcases and chocolates wrapped in navy blue and gold." data-title="Little Traveler" draggable="false">
-          <img loading="lazy" src="assets/gifts/welcome.webp" width="1200" height="1182" alt="An open checked box of chocolates with balloons and carousel horses." data-title="Welcome Baby" draggable="false">
-          <img loading="lazy" src="assets/gifts/gold.webp" width="1086" height="612" alt="Individually wrapped chocolates and teddy bear favors in a blue and gold assortment." data-title="Blue &amp; Gold" draggable="false">
+          <img loading="lazy" src="assets/gifts/balloons.jpg" width="1086" height="1448" data-thumb="assets/gifts/thumbs/balloons.webp"
+            alt="A teddy bear and hot air balloons in a trunk of copper and gold wrapped chocolates." data-title="Balloon Adventure" draggable="false">
+          <img loading="lazy" src="assets/gifts/carousel.webp?v=2" width="1086" height="1448" data-thumb="assets/gifts/thumbs/carousel.webp"
+            alt="A carousel with pearl details above blue and gold wrapped chocolates." data-title="Golden Carousel" draggable="false">
+          <img loading="lazy" src="assets/gifts/lemonade.webp?v=2" width="1086" height="1448" data-thumb="assets/gifts/thumbs/lemonade.webp"
+            alt="A pink lemonade stand, teddy bears and balloons above a box of pastel chocolates." data-title="Pink Lemonade" draggable="false">
+          <img loading="lazy" src="assets/gifts/travel.webp?v=2" width="1086" height="1448" data-thumb="assets/gifts/thumbs/travel.webp"
+            alt="A teddy bear with miniature suitcases and rows of blue and gold wrapped chocolates." data-title="Little Traveler" draggable="false">
+          <img loading="lazy" src="assets/gifts/welcome.webp?v=2" width="1086" height="1448" data-thumb="assets/gifts/thumbs/welcome.webp"
+            alt="An open checked box of chocolates with balloons and carousel horses." data-title="Welcome Baby" draggable="false">
+          <img loading="lazy" src="assets/gifts/gold.webp?v=2" width="1086" height="1448" data-thumb="assets/gifts/thumbs/gold.webp"
+            alt="A globe, tiny suitcases and a teddy bear among gold and blue wrapped chocolates." data-title="Blue &amp; Gold" draggable="false">
         </div>
         <div class="gift-copy">
           <p class="eyebrow">Chocolate Gift Boxes</p>
@@ -743,7 +754,7 @@
         <div class="journal-window">
           <div class="journal-grid" id="instagram-posts">
             <div class="journal-post crisp">
-              <img loading="lazy" draggable="false" src="assets/crisp-shells.webp" alt="Milk chocolate shells with a crisp golden filling" width="1080" height="1080">
+              <img loading="lazy" draggable="false" src="assets/crisp-shells.jpg" alt="Milk chocolate shells with a crisp golden filling" width="1080" height="1080">
             </div>
             <div class="journal-post pour">
               <img loading="lazy" draggable="false" src="assets/chocolate-pour.jpg" alt="Chocolate pouring over a pistachio and fruit center" width="1088" height="1088">
@@ -755,7 +766,7 @@
               <img loading="lazy" draggable="false" src="assets/salvi-montrose.jpg" alt="The gold Salvi Chocolate emblem" width="689" height="689">
             </div>
             <div class="journal-post">
-              <img loading="lazy" draggable="false" src="assets/assorted-chocolates.webp" alt="A gold tray of nut chocolates and layered wafers" width="1080" height="1080">
+              <img loading="lazy" draggable="false" src="assets/assorted-chocolates.jpg" alt="A gold tray of nut chocolates and layered wafers" width="1080" height="1080">
             </div>
             <div class="journal-post fruit">
               <img loading="lazy" draggable="false" src="assets/pistachio-fruit.jpg" alt="Pistachio and fruit chocolates cut open to show the filling" width="1248" height="1248">
