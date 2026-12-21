@@ -55,7 +55,7 @@ function metadata(base, timetable) {
   const image = base + 'assets/chocolate-pour.jpg';
   const shop = {
     '@type': 'Store', '@id': base + '#store', name, url: base, description,
-    image: [image, base + 'assets/pistachio-fruit.jpg', base + 'assets/gifts/balloons.jpg'], logo: base + 'assets/salvi.svg',
+    image: [image, base + 'assets/pistachio-fruit.jpg', base + 'assets/gifts/balloons.webp'], logo: base + 'assets/salvi.svg',
     telephone: '+17472991916',
     address: {
       '@type': 'PostalAddress', streetAddress: '3824 Ocean View Blvd',
