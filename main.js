@@ -32,7 +32,7 @@ header.addEventListener('focusout', (event) => {
 });
 mobile.addEventListener('change', () => setMenu(false));
 
-// The two sliders share input handling but keep independent positions.
+// The sliders share input handling but keep independent positions.
 function bindSlider(root, viewport, { distance, preview, settle }) {
   let drag = null;
 
@@ -378,3 +378,121 @@ inside.addEventListener('click', event => {
   if (event.target === inside) inside.close();
 });
 inside.addEventListener('close', () => explore.focus({ preventScroll: true }));
+
+// Keep each photograph, its English tasting note and its filters together in the page.
+const flavorList = document.getElementById('flavor-list');
+const flavors = Array.from(flavorList.children);
+const filters = document.querySelector('.flavor-filters');
+const moreFlavors = document.getElementById('more-flavors');
+const flavorView = document.getElementById('flavor-view');
+const flavorImage = document.getElementById('flavor-image');
+const initialCount = 8;
+let matches = flavors;
+let flavorIndex = 0;
+
+function showFlavors(expanded) {
+  const visible = expanded ? matches : matches.slice(0, initialCount);
+  flavors.forEach(item => { item.hidden = !visible.includes(item); });
+  moreFlavors.hidden = matches.length <= initialCount;
+  moreFlavors.setAttribute('aria-expanded', String(expanded));
+  moreFlavors.textContent = expanded ? 'Show fewer' : 'View all ' + matches.length + ' chocolates';
+  document.getElementById('flavor-count').textContent = 'Showing ' + visible.length + ' of ' + matches.length + ' chocolates.';
+}
+
+function showFlavor(index) {
+  flavorIndex = (index + matches.length) % matches.length;
+  const item = matches[flavorIndex];
+  const source = item.querySelector('img');
+  flavorImage.src = source.src;
+  document.getElementById('flavor-name').textContent = item.querySelector('span').textContent;
+  document.getElementById('flavor-description').textContent = item.querySelector('p').textContent;
+  document.getElementById('flavor-weight').textContent =
+    [item.querySelector('.portion')?.textContent, item.querySelector(':scope > small')?.textContent].filter(Boolean).join(' · ');
+  if (!flavorView.open) flavorView.showModal();
+}
+
+if (typeof flavorView.showModal === 'function') {
+  flavorList.classList.add('enhanced');
+  filters.hidden = false;
+  filters.addEventListener('click', event => {
+    const active = event.target.closest('button');
+    if (!active) return;
+    const filter = active.dataset.filter;
+    for (const button of filters.children) button.setAttribute('aria-pressed', String(button === active));
+    matches = flavors.filter(item => filter === 'all' || item.dataset.flavors.split(' ').includes(filter));
+    showFlavors(false);
+  });
+  moreFlavors.addEventListener('click', () => {
+    const expand = moreFlavors.getAttribute('aria-expanded') !== 'true';
+    showFlavors(expand);
+    if (expand) matches[initialCount].querySelector('button').focus({ preventScroll: true });
+    else {
+      filters.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      document.getElementById('flavors').scrollIntoView();
+    }
+  });
+  flavorList.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) showFlavor(matches.indexOf(button.closest('li')));
+  });
+  flavorView.querySelector('.inside-close').addEventListener('click', () => flavorView.close());
+  flavorView.addEventListener('click', event => {
+    if (event.target === flavorView) {
+      const rect = flavorView.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) flavorView.close();
+    }
+  });
+  bindSlider(flavorView, flavorImage, {
+    distance: () => flavorImage.clientWidth,
+    preview(step, offset) { flavorImage.style.transform = translate(offset / 3); },
+    settle(step, offset, advance) {
+      flavorImage.style.transform = '';
+      if (advance) showFlavor(flavorIndex + step);
+    }
+  });
+  showFlavors(false);
+}
+
+// The large photograph scrolls natively on touchscreens, even without JavaScript.
+const giftGallery = document.getElementById('gift-photos');
+const giftOptions = document.querySelector('.gift-options');
+const giftCaption = document.getElementById('gift-caption');
+const gifts = [...giftGallery.children];
+const giftButtons = gifts.map((image, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', image.dataset.title);
+  button.setAttribute('aria-controls', giftGallery.id);
+  const thumbnail = image.cloneNode();
+  thumbnail.alt = '';
+  button.append(thumbnail);
+  button.addEventListener('click', () => scrollGift(index));
+  giftOptions.append(button);
+  return button;
+});
+
+function scrollGift(index) {
+  giftGallery.scrollTo({ left: giftGallery.clientWidth * index, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}
+
+let currentGift = -1;
+function updateGift() {
+  const index = Math.max(0, Math.min(gifts.length - 1, Math.round(giftGallery.scrollLeft / giftGallery.clientWidth)));
+  if (currentGift === index || !gifts[index]) return;
+  currentGift = index;
+  giftButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  giftCaption.textContent = gifts[index].dataset.title;
+}
+giftGallery.addEventListener('scroll', updateGift, { passive: true });
+document.getElementById('gifts').addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+  if (!step) return;
+  event.preventDefault();
+  const index = (currentGift + gifts.length + step) % gifts.length;
+  scrollGift(index);
+  if (giftOptions.contains(event.target)) giftButtons[index].focus({ preventScroll: true });
+});
+giftOptions.hidden = false;
+updateGift();

@@ -1,14 +1,14 @@
 // Run node build.mjs --preview for GitHub Pages. Set SITE_URL for a production build.
 import { mkdirSync, readFileSync, copyFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import hours from './hours.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const preview = 'https://gevorg1990.github.io/salvi-chocolate/';
 const name = 'Salvi Chocolate';
 const title = 'Salvi Chocolate | Chocolate Shop & Gifts in Montrose, CA';
-const description = 'Explore pistachio and fruit chocolates and seasonal gifts at Salvi Chocolate. Find our hours and directions to 3824 Ocean View Blvd in Montrose, CA.';
+const description = 'Explore chocolate flavors, filled chocolates and baby shower gift boxes at Salvi Chocolate. Visit us at 3824 Ocean View Blvd in Montrose, CA.';
 const imageAlt = 'Chocolate pouring over a pistachio and fruit center.';
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -55,7 +55,7 @@ function metadata(base, timetable) {
   const image = base + 'assets/chocolate-pour.jpg';
   const shop = {
     '@type': 'Store', '@id': base + '#store', name, url: base, description,
-    image: [image, base + 'assets/pistachio-fruit.jpg'], logo: base + 'assets/salvi.svg',
+    image: [image, base + 'assets/pistachio-fruit.jpg', base + 'assets/gifts/balloons.webp'], logo: base + 'assets/salvi.svg',
     telephone: '+17472991916',
     address: {
       '@type': 'PostalAddress', streetAddress: '3824 Ocean View Blvd',
@@ -113,8 +113,9 @@ if (mode === '--check') {
   const out = join(root, '_site');
   mkdirSync(join(out, 'assets'), { recursive: true });
   const styles = readFileSync(join(root, 'styles.css'), 'utf8');
-  const assets = new Set((html + styles).match(/assets\/[a-zA-Z0-9_-]+\.(?:jpg|svg|woff2|webp|png)/g));
+  const assets = new Set((html + styles).match(/assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:jpg|svg|woff2|webp|png)/g));
   for (const file of ['hours.js', 'main.js', 'styles.css', 'assets/cormorant-license.txt', ...assets]) {
+    mkdirSync(dirname(join(out, file)), { recursive: true });
     copyFileSync(join(root, file), join(out, file));
   }
   const rows = timetable.openingHoursSpecification.map(({ dayOfWeek, opens, closes }) => {
