@@ -312,6 +312,17 @@ const chocolateDetails = {
         copy: 'A scattering of chopped pistachios adds color and crunch to the top of this piece.' },
     ],
   },
+  crisp: {
+    image: 'assorted-crisp',
+    points: [
+      { x: 45, y: 60, label: 'Filling', title: ['Golden', 'flakes'],
+        copy: 'A bite breaks the chocolate open and releases a cascade of crisp, golden flakes.' },
+      { x: 66, y: 34, label: 'Shell', title: ['Smooth', 'shell'],
+        copy: 'The upright piece shows the smooth curve of the shell. You can see how thin it is at the broken edge beside it.' },
+      { x: 17, y: 77, label: 'Truffle', title: ['Cocoa', 'dusting'],
+        copy: 'A fine dusting of cocoa gives the round truffle its soft, matte finish.' },
+    ],
+  },
   fruit: {
     image: 'fruit-pour',
     points: [
@@ -344,7 +355,7 @@ const pins = [...inside.querySelectorAll('.inside-pin')];
 const choices = [...inside.querySelectorAll('.inside-options button')];
 
 function highlightPoint(index) {
-  const point = chocolateDetails[inside.dataset.collection].points[index];
+  const point = chocolateDetails[inside.dataset.detail].points[index];
   pins.forEach((pin, i) => {
     pin.setAttribute('aria-pressed', String(index === i));
     choices[i].setAttribute('aria-pressed', String(index === i));
@@ -367,9 +378,12 @@ explore.hidden = typeof inside.showModal !== 'function';
 explore.addEventListener('click', () => {
   const active = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
   const id = active.getAttribute('aria-controls');
-  const { image, points } = chocolateDetails[id];
+  // A photo can have its own close-up or share the collection's default.
+  const detail = photos[currentPhoto].dataset.detail || id;
+  const { image, points } = chocolateDetails[detail];
   const source = document.getElementById(image);
   inside.dataset.collection = id;
+  inside.dataset.detail = detail;
   document.getElementById('inside-collection').textContent = active.textContent;
   insideImage.src = source.currentSrc || source.src;
   insideImage.alt = source.alt;

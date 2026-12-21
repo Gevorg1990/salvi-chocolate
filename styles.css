@@ -149,7 +149,7 @@ a, button { -webkit-tap-highlight-color: #cfa77030; }
 .collection-photo, .journal-post { position: relative; overflow: hidden; background-color: var(--champagne); }
 .collection-photo { height: 100%; min-height: clamp(24rem, 28vw, 31rem); }
 .collection-photo img, .journal-post img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
-#collection-photos { position: absolute; inset: 0; }
+#collection-photos { position: absolute; inset: 0; container-type: size; }
 #collection-photos, .journal-window {
   cursor: grab;
   touch-action: pan-y pinch-zoom;
@@ -177,7 +177,11 @@ a, button { -webkit-tap-highlight-color: #cfa77030; }
   transition: transform .4s cubic-bezier(.22,.7,.22,1);
 }
 #assorted-photo { object-position: 50% 47%; }
-#assorted-crisp { object-position: 50% 58%; }
+#assorted-crisp, .journal-post.crisp img { object-position: left top; }
+/* Keep the Salvi mark intact in narrow frames and the filling in view in wide ones. */
+@container (min-aspect-ratio: 4 / 3) {
+  #assorted-crisp { object-position: center 68%; }
+}
 #fruit-photo { height: 150%; top: -25%; object-position: center 51%; }
 #fruit-pour { height: 122%; top: -22%; object-position: center 83%; }
 /* The chocolates occupy the top half of the full-resolution seasonal post. */
@@ -254,7 +258,8 @@ html:has(.inside[open]) { overflow: hidden; }
   transform: translate(-50%, -65%);
 }
 .inside-crop img { width: 100%; height: 100%; }
-.inside[data-collection="assorted"] .inside-crop { width: 108%; transform: translate(-50%, -50%); }
+.inside[data-collection="assorted"] .inside-visual { aspect-ratio: 1; }
+.inside[data-collection="assorted"] .inside-crop { width: 100%; transform: translate(-50%, -50%); }
 .inside[data-collection="season"] .inside-visual { background: #640600; }
 /* Keep the ornament bases in view and the poster's lettering below the crop. */
 .inside[data-collection="season"] .inside-crop {
