@@ -88,9 +88,9 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/cormorant-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/cormorant-italic.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/chocolate-pour.jpg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=assorted">
   <script src="hours.js" defer></script>
-  <script src="main.js" defer></script>
+  <script src="main.js?v=assorted" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -166,11 +166,15 @@
         <p class="eyebrow">Our Collections</p>
         <h2 id="collection-title">Distinctive<br>Chocolate <em>Creations</em></h2>
         <div class="choices" role="tablist" aria-label="Choose a chocolate collection">
-          <button id="fruit-tab" type="button" role="tab" aria-selected="true" aria-controls="fruit">Pistachio &amp; Fruit</button>
+          <button id="assorted-tab" type="button" role="tab" aria-selected="true" aria-controls="assorted">Assorted</button>
+          <button id="fruit-tab" type="button" role="tab" aria-selected="false" aria-controls="fruit" tabindex="-1">Pistachio &amp; Fruit</button>
           <button id="season-tab" type="button" role="tab" aria-selected="false" aria-controls="season" tabindex="-1">Christmas</button>
         </div>
         <div class="collection-details" aria-live="polite" aria-atomic="true">
-          <div id="fruit" role="tabpanel" tabindex="0" aria-labelledby="fruit-tab">
+          <div id="assorted" role="tabpanel" tabindex="0" aria-labelledby="assorted-tab">
+            <p>A whole almond, a stack of thin wafers, a sprinkle of pistachios. Each piece in the assortment brings a different kind of crunch.</p>
+          </div>
+          <div id="fruit" role="tabpanel" tabindex="-1" aria-labelledby="fruit-tab" aria-hidden="true">
             <p>Bite through a smooth chocolate shell to find whole pistachios nestled in a soft fruit filling. Each piece pairs a gentle crunch with a hint of tartness.</p>
           </div>
           <div id="season" role="tabpanel" tabindex="-1" aria-labelledby="season-tab" aria-hidden="true">
@@ -184,7 +188,9 @@
       </div>
       <div class="collection-photo" role="group" aria-roledescription="carousel" aria-label="Collection photos">
         <div id="collection-photos" aria-live="polite" aria-atomic="true">
-          <img id="fruit-photo" data-collection="fruit" src="assets/pistachio-fruit.jpg" alt="A selection of Salvi chocolates, sliced to reveal whole pistachios and fruit" width="1248" height="1248" draggable="false">
+          <img id="assorted-photo" data-collection="assorted" src="assets/assorted-chocolates.webp" alt="Almond, pistachio and layered wafer chocolates on a gold tray" width="1080" height="1080" draggable="false">
+          <img id="assorted-crisp" data-collection="assorted" src="assets/crisp-shells.webp" alt="A chocolate cylinder broken open to reveal its golden, crisp filling" width="1080" height="1080" draggable="false" aria-hidden="true">
+          <img id="fruit-photo" data-collection="fruit" src="assets/pistachio-fruit.jpg" alt="A selection of Salvi chocolates, sliced to reveal whole pistachios and fruit" width="1248" height="1248" draggable="false" aria-hidden="true">
           <img id="fruit-pour" data-collection="fruit" src="assets/chocolate-pour.jpg" alt="Glossy chocolate pouring over a pistachio and fruit center" width="1088" height="1088" draggable="false" aria-hidden="true">
           <img id="season-photo" data-collection="season" src="assets/christmas.jpg" alt="A selection of Salvi’s layered Christmas chocolates" width="1248" height="1248" draggable="false" aria-hidden="true">
           <img id="season-detail" data-collection="season" src="assets/christmas.jpg" alt="A closer view of the first chocolate ornaments and their layered centers" width="1248" height="1248" draggable="false" aria-hidden="true">
@@ -736,6 +742,9 @@
       <div class="journal-slider">
         <div class="journal-window">
           <div class="journal-grid" id="instagram-posts">
+            <div class="journal-post">
+              <img loading="lazy" draggable="false" src="assets/crisp-shells.webp" alt="Milk chocolate shells with a crisp golden filling" width="1080" height="1080">
+            </div>
             <div class="journal-post pour">
               <img loading="lazy" draggable="false" src="assets/chocolate-pour.jpg" alt="Chocolate pouring over a pistachio and fruit center" width="1088" height="1088">
             </div>
@@ -744,6 +753,9 @@
             </div>
             <div class="journal-post sign">
               <img loading="lazy" draggable="false" src="assets/salvi-montrose.jpg" alt="The gold Salvi Chocolate emblem" width="689" height="689">
+            </div>
+            <div class="journal-post">
+              <img loading="lazy" draggable="false" src="assets/assorted-chocolates.webp" alt="A gold tray of nut chocolates and layered wafers" width="1080" height="1080">
             </div>
             <div class="journal-post fruit">
               <img loading="lazy" draggable="false" src="assets/pistachio-fruit.jpg" alt="Pistachio and fruit chocolates cut open to show the filling" width="1248" height="1248">

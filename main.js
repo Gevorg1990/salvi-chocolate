@@ -301,6 +301,17 @@ document.addEventListener('visibilitychange', () => {
 
 // Pin coordinates are percentages of the uncropped, square Salvi photographs.
 const chocolateDetails = {
+  assorted: {
+    image: 'assorted-photo',
+    points: [
+      { x: 64, y: 47, label: 'Almond', title: ['Whole', 'almonds'],
+        copy: 'The cut face of this chocolate reveals whole almonds held together by a thin layer of chocolate.' },
+      { x: 46, y: 26, label: 'Wafer', title: ['Layered', 'wafer'],
+        copy: 'Thin, crisp wafers alternate with soft cream under a chocolate coating.' },
+      { x: 31, y: 76, label: 'Pistachio', title: ['Pistachio', 'topping'],
+        copy: 'A scattering of chopped pistachios adds color and crunch to the top of this piece.' },
+    ],
+  },
   fruit: {
     image: 'fruit-pour',
     points: [

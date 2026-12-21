@@ -137,7 +137,7 @@ a, button { -webkit-tap-highlight-color: #cfa77030; }
 .collection { display: grid; grid-template-columns: 42fr 58fr; padding-block: clamp(4rem, 6.4vw, 7.3rem); align-items: center; gap: 4%; }
 .collection-copy { padding-block: 1rem; }
 .collection h2 { margin-block: 1.15rem 1.65rem; font-size: clamp(2.65rem, 3.98vw, 4.55rem); }
-.choices { display: flex; gap: clamp(1.2rem, 2.5vw, 2.8rem); }
+.choices { display: flex; flex-wrap: wrap; gap: .35rem clamp(1rem, 2vw, 2.5rem); }
 .choices button { padding: .5rem 0 .45rem; margin-bottom: .15rem; color: #765f50; letter-spacing: .005em; border-bottom: 1px solid transparent; transition: color .24s, border-color .24s; min-height: 2.75rem; }
 .choices button[aria-selected="true"] { border-bottom-color: var(--gold); color: var(--dark); font-weight: 500; }
 .collection-details { display: grid; max-width: 27.5rem; margin-top: 1rem; min-height: 5em; }
@@ -176,6 +176,8 @@ a, button { -webkit-tap-highlight-color: #cfa77030; }
   transform: translateX(calc(100% * var(--photo-index, 0)));
   transition: transform .4s cubic-bezier(.22,.7,.22,1);
 }
+#assorted-photo { object-position: 50% 47%; }
+#assorted-crisp { object-position: 50% 58%; }
 #fruit-photo { height: 150%; top: -25%; object-position: center 51%; }
 #fruit-pour { height: 122%; top: -22%; object-position: center 83%; }
 /* The chocolates occupy the top half of the full-resolution seasonal post. */
@@ -252,6 +254,7 @@ html:has(.inside[open]) { overflow: hidden; }
   transform: translate(-50%, -65%);
 }
 .inside-crop img { width: 100%; height: 100%; }
+.inside[data-collection="assorted"] .inside-crop { width: 108%; transform: translate(-50%, -50%); }
 .inside[data-collection="season"] .inside-visual { background: #640600; }
 /* Keep the ornament bases in view and the poster's lettering below the crop. */
 .inside[data-collection="season"] .inside-crop {
@@ -532,6 +535,11 @@ html:has(.inside[open]) { overflow: hidden; }
 @media (min-width: 741px) and (max-width: 1060px) {
   .hero::before { background: linear-gradient(90deg, var(--ivory) 47%, rgba(246,244,232,0) 61%); }
 }
+@media (min-width: 741px) and (max-width: 820px) {
+  .header-inner { width: 94%; column-gap: 1rem; }
+  .header-inner .brand { font-size: 1.35rem; white-space: nowrap; }
+  .header-inner .main-menu a { font-size: .875rem; }
+}
 @media (max-width: 930px) {
   .journal-grid { --visible: 3; }
   .header-inner { min-height: 5.3rem; }
@@ -553,8 +561,8 @@ html:has(.inside[open]) { overflow: hidden; }
   #fruit-photo { object-position: center 50%; }
   .collection h2 { font-size: 4.6vw; margin-bottom: 1rem; }
   .collection-copy { padding: 0; }
-  .choices { gap: 1.2rem; }
-  .choices button { font-size: .95rem; }
+  .choices { gap: .25rem .9rem; }
+  .choices button { font-size: .9rem; }
   .visit .wrap { width: 96%; }
   .visit-details > div { padding-inline: .6rem; }
   .visit h3 { letter-spacing: .09em; }
@@ -595,8 +603,8 @@ html:has(.inside[open]) { overflow: hidden; }
   .collection-details { margin-top: .8rem; min-height: auto; max-width: 32rem; }
   .explore-inside { margin-top: .6rem; font-size: .8125rem; }
   .collection-photo { min-height: 0; width: 100%; aspect-ratio: 1.29; }
-  .choices { gap: 1.75rem; }
-  .choices button { font-size: 1rem; }
+  .choices { gap: .25rem clamp(.65rem, 4vw, 1.75rem); }
+  .choices button { font-size: clamp(.875rem, 3.95vw, 1rem); }
   .story { padding-block: 3.9rem; }
   .story h2 em { display: block; }
   .story p:last-child { line-height: 1.65; }
@@ -625,7 +633,7 @@ html:has(.inside[open]) { overflow: hidden; }
   .hero h1 { font-size: 11vw; }
   .hero .button { padding-inline: .9rem; font-size: .78rem; }
   .hero .eyebrow::before, .hero .eyebrow::after { width: 1.1rem; }
-  .choices { gap: 1.25rem; }
+  .choices { gap: .25rem .6rem; }
   .menu-toggle:not([hidden]) { margin-left: 0; }
 }
 @media (max-width: 330px) {
