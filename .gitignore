@@ -1,0 +1,8 @@
+/_site/
+.DS_Store
+._*
+.idea/
+.openai/
+.env
+.env.*
+*.zip

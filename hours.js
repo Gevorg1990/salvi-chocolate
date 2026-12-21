@@ -15,3 +15,6 @@ const salviHours = {
     // '2027-01-02': null,
   }
 };
+
+// The static site builder reads the same schedule as the browser.
+if (typeof module !== 'undefined') module.exports = salviHours;
