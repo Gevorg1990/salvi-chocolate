@@ -43,8 +43,8 @@ a, button { -webkit-tap-highlight-color: #cfa77030; }
 .skip { position: absolute; left: 1rem; top: -8rem; background: white; padding: .6rem 1rem; z-index: 20; }
 .skip:focus { top: 1rem; }
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
-/* The flavor cards and close-ups use separate high-resolution exports. */
-.hero-photo, .collection-photo img, .inside-crop img, .journal-post img { filter: url(#photo-clarity); }
+/* Only the original collection and journal photos need extra sharpening. */
+.collection-photo img, .inside-crop img, .journal-post img { filter: url(#photo-clarity); }
 .icon { display: inline-block; width: 1.35rem; height: 1.35rem; stroke: currentColor; fill: none; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .eyebrow, .journal-label h2, .visit h3 {
   display: flex;
