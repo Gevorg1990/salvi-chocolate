@@ -102,7 +102,7 @@
     crossorigin
   >
   <link rel="preload" as="image" href="assets/chocolate-pour-hero.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script src="hours.js" defer></script>
   <script src="main.js?v=6" defer></script>
 </head>
@@ -1730,10 +1730,15 @@
               <img
                 loading="lazy"
                 draggable="false"
-                src="assets/christmas-detail.jpg"
-                alt="Three chocolate ornaments against a red background"
-                width="480"
-                height="854"
+                src="assets/christmas-trio.webp"
+                srcset="
+                  assets/christmas-trio-720.webp 720w,
+                  assets/christmas-trio.webp 1254w
+                "
+                sizes="auto, (max-width: 740px) 44vw, (max-width: 930px) 29vw, min(22vw, 346px)"
+                alt="Three chocolate ornaments cut open to show wafer, cake and nut fillings"
+                width="1254"
+                height="1254"
               >
             </div>
             <div class="journal-post sign">
@@ -1780,10 +1785,15 @@
               <img
                 loading="lazy"
                 draggable="false"
-                src="assets/christmas.jpg"
-                alt="Layered chocolate ornaments hanging from evergreen branches"
-                width="1248"
-                height="1248"
+                src="assets/christmas-ornaments.webp"
+                srcset="
+                  assets/christmas-ornaments-720.webp 720w,
+                  assets/christmas-ornaments.webp 1254w
+                "
+                sizes="auto, (max-width: 740px) 44vw, (max-width: 930px) 29vw, min(22vw, 346px)"
+                alt="A layered chocolate ornament with nuts and caramel under a string of Christmas lights"
+                width="1254"
+                height="1254"
               >
             </div>
           </div>

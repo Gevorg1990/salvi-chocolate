@@ -130,7 +130,7 @@ button {
 /* Only the original collection and journal photos need extra sharpening. */
 .collection-photo img,
 .inside-crop img,
-.journal-post img {
+.journal-post:not(.christmas, .ornaments) img {
   filter: url(#photo-clarity);
 }
 
@@ -1390,11 +1390,13 @@ html:has(.inside[open]) {
 }
 
 .journal-slider .slider-arrow[data-step="-1"] {
-  left: max(-1.5rem, -4.5vw);
+  left: auto;
+  right: calc(100% + 0.5rem);
 }
 
 .journal-slider .slider-arrow[data-step="1"] {
-  right: max(-1.5rem, -4.5vw);
+  right: auto;
+  left: calc(100% + 0.5rem);
 }
 
 .journal-post {
@@ -1409,17 +1411,8 @@ html:has(.inside[open]) {
   top: -30%;
 }
 
-.journal-post.christmas img {
-  object-position: center 40%;
-}
-
 .journal-post.detail img {
   object-position: center 65%;
-}
-
-.journal-post.ornaments img {
-  height: 250%;
-  top: -29%;
 }
 
 .journal-post.fruit img {
@@ -1634,6 +1627,23 @@ address {
 }
 
 @media (max-width: 930px) {
+  /* Keep the controls below the photos when the side margins are too narrow. */
+  .journal-slider {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .journal-window {
+    width: 100%;
+  }
+
+  .journal-slider .slider-arrow {
+    position: static;
+    transform: none;
+  }
+
   .journal-grid {
     --visible: 3;
   }
