@@ -43,9 +43,8 @@ a, button { -webkit-tap-highlight-color: #cfa77030; }
 .skip { position: absolute; left: 1rem; top: -8rem; background: white; padding: .6rem 1rem; z-index: 20; }
 .skip:focus { top: 1rem; }
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
-/* A small edge correction for the scaled catalogue photos and social covers. */
-.hero-photo, .collection-photo img, .inside-crop img, .journal-post img,
-#flavor-list img, .flavor-info img { filter: url(#photo-clarity); }
+/* The flavor cards and close-ups use separate high-resolution exports. */
+.hero-photo, .collection-photo img, .inside-crop img, .journal-post img { filter: url(#photo-clarity); }
 .icon { display: inline-block; width: 1.35rem; height: 1.35rem; stroke: currentColor; fill: none; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .eyebrow, .journal-label h2, .visit h3 {
   display: flex;
@@ -369,29 +368,36 @@ html:has(.inside[open]) { overflow: hidden; }
 }
 #flavor-list img {
   position: absolute;
-  left: 12%;
-  width: 76%;
+  left: 10%;
+  width: 80%;
   height: auto;
   top: 0;
   margin-top: 34.25%;
-  aspect-ratio: 1.95;
+  aspect-ratio: 1.75;
   transform: translateY(-50%);
   mix-blend-mode: multiply;
   object-fit: contain;
   transition: transform .38s;
 }
 #more-flavors { margin-top: clamp(2.25rem, 3.75vw, 4rem); }
-.flavor-view { width: min(92vw, 32rem); padding: 3.5rem 1rem 2.2rem; text-align: center; }
+.flavor-view {
+  --photo-height: clamp(8rem, 38vw, 16rem);
+  width: min(92vw, 40rem);
+  padding: 3.5rem 1rem 2.2rem;
+  text-align: center;
+}
 .flavor-info img {
-  width: 68%;
-  height: clamp(7rem, 29vw, 12rem);
+  width: calc(100% - 5rem);
+  height: var(--photo-height);
   margin: 0 auto 1rem;
   object-fit: contain;
   mix-blend-mode: multiply;
   touch-action: pan-y pinch-zoom;
   cursor: grab;
 }
-.flavor-view .slider-arrow { top: calc(3.5rem + clamp(3.5rem, 14.5vw, 6rem)); }
+.flavor-view .slider-arrow { top: calc(3.5rem + var(--photo-height) / 2); width: 2.75rem; }
+.flavor-view .slider-arrow[data-step="-1"] { left: .625rem; }
+.flavor-view .slider-arrow[data-step="1"] { right: .625rem; }
 .flavor-view h2 { font-size: clamp(2rem, 6vw, 3rem); }
 #flavor-description { max-width: 21rem; margin: 1rem auto .5rem; text-wrap: balance; }
 #flavor-weight { font-size: .9rem; color: var(--bronze); }

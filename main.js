@@ -432,7 +432,7 @@ function showFlavor(index) {
   document.getElementById('flavor-name').textContent = item.querySelector('span').textContent;
   document.getElementById('flavor-description').textContent = item.querySelector('p').textContent;
   document.getElementById('flavor-weight').textContent =
-    [item.querySelector('.portion')?.textContent, item.querySelector(':scope > small')?.textContent].filter(Boolean).join(' · ');
+    [item.querySelector('.portion')?.textContent, 'Illustrative image'].filter(Boolean).join(' · ');
   if (!flavorView.open) flavorView.showModal();
 }
 
