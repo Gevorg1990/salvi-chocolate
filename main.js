@@ -642,24 +642,44 @@ function initFlavorGuide() {
 
 function initGiftGallery() {
   // The large photograph scrolls natively on touchscreens, even without JavaScript.
+  const section = document.getElementById('gifts');
+  const occasions = section.querySelector('.gift-occasions');
   const giftGallery = document.getElementById('gift-photos');
   const giftOptions = document.querySelector('.gift-options');
   const giftCaption = document.getElementById('gift-caption');
-  const gifts = [...giftGallery.children];
-  const giftButtons = gifts.map((image, index) => {
+  const allGifts = [...giftGallery.children];
+  let gifts = [];
+  let giftButtons = [];
+  let currentGift = -1;
+
+  function makeThumbnail(image, index) {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', image.dataset.title);
     button.setAttribute('aria-controls', giftGallery.id);
-    const thumbnail = new Image(240, 320);
+    const thumbnail = new Image(240, image.dataset.occasion === 'christmas' ? 300 : 320);
     thumbnail.loading = 'lazy';
     thumbnail.src = image.dataset.thumb || image.src;
     thumbnail.alt = '';
     button.append(thumbnail);
     button.addEventListener('click', () => scrollGift(index));
-    giftOptions.append(button);
     return button;
-  });
+  }
+
+  function selectOccasion(occasion) {
+    if (section.dataset.occasion === occasion) return;
+    section.dataset.occasion = occasion;
+    for (const button of occasions.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.occasion === occasion));
+    }
+    for (const image of allGifts) image.hidden = image.dataset.occasion !== occasion;
+    gifts = allGifts.filter((image) => !image.hidden);
+    giftButtons = gifts.map(makeThumbnail);
+    giftOptions.replaceChildren(...giftButtons);
+    giftGallery.scrollTo({ left: 0, behavior: 'instant' });
+    currentGift = -1;
+    updateGift();
+  }
 
   function scrollGift(index) {
     giftGallery.scrollTo({
@@ -667,8 +687,6 @@ function initGiftGallery() {
       behavior: reducedMotion.matches ? 'instant' : 'smooth',
     });
   }
-
-  let currentGift = -1;
 
   function updateGift() {
     const position = Math.round(giftGallery.scrollLeft / giftGallery.clientWidth);
@@ -680,8 +698,8 @@ function initGiftGallery() {
   }
 
   giftGallery.addEventListener('scroll', updateGift, { passive: true });
-  document.getElementById('gifts').addEventListener('keydown', (event) => {
-    if (hasModifier(event)) return;
+  section.addEventListener('keydown', (event) => {
+    if (hasModifier(event) || occasions.contains(event.target)) return;
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
     if (!step) return;
     event.preventDefault();
@@ -690,8 +708,14 @@ function initGiftGallery() {
     if (giftOptions.contains(event.target)) giftButtons[index].focus({ preventScroll: true });
   });
 
-  giftOptions.hidden = false;
-  updateGift();
+  for (const button of occasions.children) {
+    button.addEventListener('click', () => selectOccasion(button.dataset.occasion));
+  }
+  document.querySelector('#season a[href="#gifts"]').addEventListener('click', () => {
+    selectOccasion('christmas');
+  });
+  occasions.hidden = giftOptions.hidden = false;
+  selectOccasion(occasions.querySelector('[aria-pressed="true"]').dataset.occasion);
 }
 
 function initJournal() {

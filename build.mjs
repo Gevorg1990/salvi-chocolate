@@ -9,7 +9,7 @@ const preview = 'https://gevorg1990.github.io/salvi-chocolate/';
 const name = 'Salvi Chocolate';
 const title = 'Salvi Chocolate | Chocolate Shop & Gifts in Montrose, CA';
 const description =
-  'Explore chocolate flavors, filled chocolates and baby shower gift boxes at Salvi Chocolate. Visit us at 3824 Ocean View Blvd in Montrose, CA.';
+  'Explore filled chocolates, Christmas gifts and baby shower gift boxes at Salvi Chocolate. Visit us at 3824 Ocean View Blvd in Montrose, CA.';
 const imageAlt = 'Chocolate pouring over a pistachio and fruit center.';
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -80,7 +80,12 @@ function metadata(base, timetable) {
     name,
     url: base,
     description,
-    image: [image, base + 'assets/pistachio-fruit.jpg', base + 'assets/gifts/balloons.webp'],
+    image: [
+      image,
+      base + 'assets/pistachio-fruit.jpg',
+      base + 'assets/gifts/wooden-sleigh.webp',
+      base + 'assets/gifts/balloons.webp',
+    ],
     logo: base + 'assets/salvi.svg',
     telephone: '+17472991916',
     address: {

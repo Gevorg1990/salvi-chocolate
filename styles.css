@@ -445,10 +445,18 @@ iframe#nl-badge-frame {
   min-height: 2.75rem;
 }
 
-.choices button[aria-selected="true"] {
+.choices button[aria-selected="true"],
+.choices button[aria-pressed="true"] {
   border-bottom-color: var(--gold);
   color: var(--dark);
   font-weight: 500;
+}
+
+#season a {
+  color: var(--bronze);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  white-space: nowrap;
 }
 
 .collection-details {
@@ -1059,8 +1067,15 @@ html:has(.inside[open]) {
 
 /* Gift boxes */
 .gifts {
+  --gift-ratio: 1122 / 1402;
+  --gift-columns: 4;
   background: #f0e6d6;
   padding-block: clamp(3.5rem, 5vw, 6rem);
+}
+
+.gifts[data-occasion="baby"] {
+  --gift-ratio: 3 / 4;
+  --gift-columns: 3;
 }
 
 .gift-layout {
@@ -1078,7 +1093,7 @@ html:has(.inside[open]) {
   width: 100%;
   max-width: 60vh;
   max-width: 60svh;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: var(--gift-ratio);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
@@ -1112,18 +1127,22 @@ html:has(.inside[open]) {
   text-wrap: pretty;
 }
 
+.gift-occasions {
+  margin-top: 0.8rem;
+}
+
 .gift-options {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(var(--gift-columns), minmax(0, 1fr));
   gap: clamp(0.5rem, 0.9vw, 1rem);
-  margin-top: 1.8rem;
-  max-width: 29rem;
+  margin-top: 1rem;
+  max-width: calc(var(--gift-columns) * 5.2rem);
 }
 
 .gift-options button {
   min-width: 0;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: var(--gift-ratio);
   outline-offset: 3px;
 }
 
@@ -1259,25 +1278,31 @@ html:has(.inside[open]) {
 
   .gift-copy h2 {
     grid-row: 2;
-    margin-block: 0.8rem 1.45rem;
+    margin-block: 0.8rem 0.65rem;
   }
 
   .gift-copy h2 br {
     display: none;
   }
 
-  .gift-gallery {
+  .gift-occasions {
     grid-row: 3;
+    margin: 0 0 1rem;
+  }
+
+  .gift-gallery {
+    grid-row: 4;
   }
 
   .gift-options {
-    grid-row: 4;
-    margin-top: 1rem;
-    max-width: none;
+    grid-row: 5;
+    width: 100%;
+    justify-self: center;
   }
 
   #gift-caption {
-    grid-row: 5;
+    grid-row: 6;
+    text-align: center;
     margin: 0.85rem 0;
   }
 
