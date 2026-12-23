@@ -1,0 +1,7 @@
+[build]
+  command = "node build.mjs"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "24"
+  SITE_URL = "https://www.salvichocolate.com"
