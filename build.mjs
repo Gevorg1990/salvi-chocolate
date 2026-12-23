@@ -167,7 +167,7 @@ function copySiteFiles(output, html) {
   const styles = readFileSync(join(root, 'styles.css'), 'utf8');
   const assetPath = /assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|svg|woff2|webp|png)/g;
   const assets = new Set((html + styles).match(assetPath));
-  const files = ['hours.js', 'main.js', 'styles.css', 'assets/cormorant-license.txt', ...assets];
+  const files = ['favicon.ico', 'hours.js', 'main.js', 'styles.css', 'assets/cormorant-license.txt', ...assets];
 
   for (const file of files) {
     const destination = join(output, file);
