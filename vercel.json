@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "SITE_URL=${SITE_URL:-https://www.salvichocolate.com} node build.mjs",
+  "outputDirectory": "_site",
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "salvichocolate.com" }],
+      "destination": "https://www.salvichocolate.com/:path",
+      "permanent": true
+    }
+  ]
+}
