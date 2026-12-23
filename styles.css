@@ -102,6 +102,10 @@ button {
   display: none !important;
 }
 
+iframe#nl-badge-frame {
+  display: none;
+}
+
 .wrap {
   width: var(--page);
   margin-inline: auto;
