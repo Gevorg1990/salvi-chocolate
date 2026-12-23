@@ -258,8 +258,112 @@ function initCollections() {
 }
 
 function initTastingNotes() {
-  // Pin coordinates are percentages of the uncropped, square Salvi photographs.
+  // Pin coordinates are percentages of the full image width and height.
   const chocolateDetails = {
+    wafer: {
+      image: 'assorted-wafer',
+      points: [
+        {
+          x: 60,
+          y: 54,
+          label: 'Pistachio',
+          title: ['Pistachio', 'brittle'],
+          copy: 'Chopped pistachios give the top layer its flecks of green and a nutty crunch.',
+        },
+        {
+          x: 82,
+          y: 59,
+          label: 'Caramel',
+          title: ['Soft', 'caramel'],
+          copy: 'A ribbon of caramel separates the pistachios from the crisp wafer below.',
+        },
+        {
+          x: 62,
+          y: 66,
+          label: 'Wafer',
+          title: ['Crisp', 'wafer'],
+          copy: 'Thin sheets of wafer form the base. Look closely and you can see the tiny air pockets in each layer.',
+        },
+      ],
+    },
+    pour: {
+      image: 'assorted-pour',
+      points: [
+        {
+          x: 61,
+          y: 28,
+          label: 'Coating',
+          title: ['Glossy', 'chocolate'],
+          copy: 'Melted chocolate flows over the curved top and down the side of both halves.',
+        },
+        {
+          x: 38,
+          y: 37,
+          label: 'Filling',
+          title: ['Golden', 'layer'],
+          copy: 'A smooth golden filling follows the curve of the shell just above the nuts.',
+        },
+        {
+          x: 65,
+          y: 77,
+          label: 'Nuts',
+          title: ['Whole', 'nuts'],
+          copy: 'Whole nuts sit among smaller pieces, giving the center a mix of textures.',
+        },
+      ],
+    },
+    nuts: {
+      image: 'assorted-nuts',
+      points: [
+        {
+          x: 45,
+          y: 41,
+          label: 'Almond',
+          title: ['Whole', 'almond'],
+          copy: 'The pale oval at the heart of this piece is a whole almond sliced lengthwise.',
+        },
+        {
+          x: 52,
+          y: 61,
+          label: 'Center',
+          title: ['Nut', 'filling'],
+          copy: 'Smaller nuts fill the spaces around the almond, with chocolate holding them together.',
+        },
+        {
+          x: 70,
+          y: 28,
+          label: 'Shell',
+          title: ['Stepped', 'shell'],
+          copy: 'Two softly rounded tiers give each chocolate its distinctive shape.',
+        },
+      ],
+    },
+    clusters: {
+      image: 'assorted-clusters',
+      points: [
+        {
+          x: 53,
+          y: 42,
+          label: 'Almonds',
+          title: ['Whole', 'almonds'],
+          copy: 'The almonds sit side by side, with their pale centers visible against the chocolate.',
+        },
+        {
+          x: 83,
+          y: 29,
+          label: 'Coating',
+          title: ['Chocolate', 'coating'],
+          copy: 'The coating follows the shape of each almond, giving the cluster its wavy edge.',
+        },
+        {
+          x: 32,
+          y: 72,
+          label: 'Center',
+          title: ['Chocolate', 'center'],
+          copy: 'A little chocolate between the almonds binds them into a single crunchy bite.',
+        },
+      ],
+    },
     assorted: {
       image: 'assorted-photo',
       points: [
@@ -408,6 +512,9 @@ function initTastingNotes() {
     inside.dataset.collection = collectionId;
     inside.dataset.detail = detail;
     document.getElementById('inside-collection').textContent = activeTab.textContent.trim();
+    insideImage.className = source.className;
+    insideImage.width = source.getAttribute('width');
+    insideImage.height = source.getAttribute('height');
     insideImage.src = source.currentSrc || source.src;
     insideImage.alt = source.alt;
     points.forEach(({ x, y, label, title }, index) => {

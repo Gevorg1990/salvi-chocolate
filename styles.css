@@ -127,10 +127,8 @@ button {
   overflow: hidden;
 }
 
-/* Only the original collection and journal photos need extra sharpening. */
-.collection-photo img,
-.inside-crop img,
-.journal-post:not(.christmas, .ornaments) img {
+/* Apply extra sharpening only to the softer originals. */
+.sharpen {
   filter: url(#photo-clarity);
 }
 
@@ -485,7 +483,7 @@ button {
 
 .collection-photo {
   height: 100%;
-  min-height: clamp(24rem, 28vw, 31rem);
+  min-height: clamp(24rem, 33.5vw, 35.5rem);
 }
 
 .collection-photo img,
@@ -539,10 +537,23 @@ button {
 }
 
 #collection-photos::after {
-  width: calc(100% / var(--photo-count, 2));
+  width: calc(100% / var(--photo-count, 6));
   background: var(--gold);
   transform: translateX(calc(100% * var(--photo-index, 0)));
   transition: transform 0.4s cubic-bezier(0.22, 0.7, 0.22, 1);
+}
+
+#assorted-wafer {
+  object-position: center 40%;
+}
+
+#assorted-pour {
+  object-position: center 26%;
+}
+
+#assorted-clusters,
+.journal-post.clusters img {
+  object-position: center 38%;
 }
 
 #assorted-photo {
@@ -691,11 +702,10 @@ html:has(.inside[open]) {
   min-height: 23rem;
 }
 
-/* The image and points share one square, using the original photo coordinates. */
+/* The uncropped image sets the height of the box containing its pins. */
 .inside-crop {
   position: absolute;
   width: 150%;
-  aspect-ratio: 1;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -65%);
@@ -703,16 +713,20 @@ html:has(.inside[open]) {
 
 .inside-crop img {
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .inside[data-collection="assorted"] .inside-visual {
-  aspect-ratio: 1;
+  display: grid;
+  align-items: center;
+  aspect-ratio: auto;
 }
 
 .inside[data-collection="assorted"] .inside-crop {
+  position: relative;
+  inset: auto;
   width: 100%;
-  transform: translate(-50%, -50%);
+  transform: none;
 }
 
 .inside[data-collection="season"] .inside-visual {
@@ -1403,6 +1417,10 @@ html:has(.inside[open]) {
   aspect-ratio: 1.1;
 }
 
+.journal-post.nut-pour img {
+  object-position: center 69%;
+}
+
 .journal-post.pour img {
   width: 122%;
   max-width: none;
@@ -1954,6 +1972,11 @@ address {
     min-height: 0;
     width: 100%;
     aspect-ratio: 1.29;
+  }
+
+  /* Leave the cut face below the right arrow on small screens. */
+  #assorted-wafer {
+    object-position: center 31%;
   }
 
   .choices {

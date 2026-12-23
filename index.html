@@ -102,9 +102,9 @@
     crossorigin
   >
   <link rel="preload" as="image" href="assets/chocolate-pour-hero.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="hours.js" defer></script>
-  <script src="main.js?v=6" defer></script>
+  <script src="main.js?v=7" defer></script>
 </head>
 
 <body id="top">
@@ -323,16 +323,65 @@
       >
         <div id="collection-photos" aria-live="polite" aria-atomic="true">
           <img
+            id="assorted-wafer"
+            data-collection="assorted"
+            data-detail="wafer"
+            src="assets/pistachio-wafer.jpg"
+            alt="A chocolate cut open to show chopped pistachios, caramel and thin layers of wafer"
+            width="1122"
+            height="1402"
+            draggable="false"
+          >
+          <img
+            id="assorted-pour"
+            data-collection="assorted"
+            data-detail="pour"
+            src="assets/nut-chocolate-pour.jpg"
+            alt="Glossy chocolate pouring over two stacked halves with a golden filling and whole nuts"
+            width="1122"
+            height="1402"
+            draggable="false"
+            aria-hidden="true"
+            loading="lazy"
+          >
+          <img
+            id="assorted-nuts"
+            data-collection="assorted"
+            data-detail="nuts"
+            src="assets/nut-chocolates.jpg"
+            alt="Square chocolates on a green plate, two halves showing the nuts inside"
+            width="1122"
+            height="1402"
+            draggable="false"
+            aria-hidden="true"
+            loading="lazy"
+          >
+          <img
+            id="assorted-clusters"
+            data-collection="assorted"
+            data-detail="clusters"
+            src="assets/almond-clusters.jpg"
+            alt="Three chocolate clusters surrounded by almonds and shards of chocolate"
+            width="1122"
+            height="1402"
+            draggable="false"
+            aria-hidden="true"
+            loading="lazy"
+          >
+          <img
             id="assorted-photo"
+            class="sharpen"
             data-collection="assorted"
             src="assets/assorted-chocolates.jpg"
             alt="Almond, pistachio and layered wafer chocolates on a gold tray"
             width="1080"
             height="1080"
             draggable="false"
+            aria-hidden="true"
           >
           <img
             id="assorted-crisp"
+            class="sharpen"
             data-collection="assorted"
             data-detail="crisp"
             src="assets/crisp-shells.jpg"
@@ -344,6 +393,7 @@
           >
           <img
             id="fruit-photo"
+            class="sharpen"
             data-collection="fruit"
             src="assets/pistachio-fruit.jpg"
             alt="A selection of Salvi chocolates, sliced to reveal whole pistachios and fruit"
@@ -354,6 +404,7 @@
           >
           <img
             id="fruit-pour"
+            class="sharpen"
             data-collection="fruit"
             src="assets/chocolate-pour.jpg"
             alt="Glossy chocolate pouring over a pistachio and fruit center"
@@ -364,6 +415,7 @@
           >
           <img
             id="season-photo"
+            class="sharpen"
             data-collection="season"
             src="assets/christmas.jpg"
             alt="A selection of Salvi’s layered Christmas chocolates"
@@ -374,6 +426,7 @@
           >
           <img
             id="season-detail"
+            class="sharpen"
             data-collection="season"
             src="assets/christmas.jpg"
             alt="A closer view of the first chocolate ornaments and their layered centers"
@@ -1706,8 +1759,49 @@
       <div class="journal-slider">
         <div class="journal-window">
           <div class="journal-grid" id="instagram-posts">
+            <div class="journal-post clusters">
+              <img
+                loading="lazy"
+                draggable="false"
+                src="assets/almond-clusters.jpg"
+                alt="Whole almonds inside three chocolate clusters"
+                width="1122"
+                height="1402"
+              >
+            </div>
+            <div class="journal-post">
+              <img
+                loading="lazy"
+                draggable="false"
+                src="assets/pistachio-wafer.jpg"
+                alt="Chopped pistachios and caramel layered over crisp wafers"
+                width="1122"
+                height="1402"
+              >
+            </div>
+            <div class="journal-post">
+              <img
+                loading="lazy"
+                draggable="false"
+                src="assets/nut-chocolates.jpg"
+                alt="Nut-filled chocolates with almonds and chocolate shavings on a green plate"
+                width="1122"
+                height="1402"
+              >
+            </div>
+            <div class="journal-post nut-pour">
+              <img
+                loading="lazy"
+                draggable="false"
+                src="assets/nut-chocolate-pour.jpg"
+                alt="A ribbon of chocolate flowing down two stacked nut chocolates"
+                width="1122"
+                height="1402"
+              >
+            </div>
             <div class="journal-post crisp">
               <img
+                class="sharpen"
                 loading="lazy"
                 draggable="false"
                 src="assets/crisp-shells.jpg"
@@ -1718,6 +1812,7 @@
             </div>
             <div class="journal-post pour">
               <img
+                class="sharpen"
                 loading="lazy"
                 draggable="false"
                 src="assets/chocolate-pour.jpg"
@@ -1743,6 +1838,7 @@
             </div>
             <div class="journal-post sign">
               <img
+                class="sharpen"
                 loading="lazy"
                 draggable="false"
                 src="assets/salvi-montrose.jpg"
@@ -1753,6 +1849,7 @@
             </div>
             <div class="journal-post">
               <img
+                class="sharpen"
                 loading="lazy"
                 draggable="false"
                 src="assets/assorted-chocolates.jpg"
@@ -1763,6 +1860,7 @@
             </div>
             <div class="journal-post fruit">
               <img
+                class="sharpen"
                 loading="lazy"
                 draggable="false"
                 src="assets/pistachio-fruit.jpg"
@@ -1773,6 +1871,7 @@
             </div>
             <div class="journal-post detail">
               <img
+                class="sharpen"
                 loading="lazy"
                 draggable="false"
                 src="assets/pistachio-detail.jpg"
