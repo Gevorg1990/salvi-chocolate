@@ -657,7 +657,8 @@ function initGiftGallery() {
     button.type = 'button';
     button.setAttribute('aria-label', image.dataset.title);
     button.setAttribute('aria-controls', giftGallery.id);
-    const thumbnail = new Image(240, image.dataset.occasion === 'christmas' ? 300 : 320);
+    const ratio = image.getAttribute('height') / image.getAttribute('width');
+    const thumbnail = new Image(240, Math.round(240 * ratio));
     thumbnail.loading = 'lazy';
     thumbnail.src = image.dataset.thumb || image.src;
     thumbnail.alt = '';
@@ -715,7 +716,10 @@ function initGiftGallery() {
     selectOccasion('christmas');
   });
   occasions.hidden = giftOptions.hidden = false;
-  selectOccasion(occasions.querySelector('[aria-pressed="true"]').dataset.occasion);
+  const requested = new URLSearchParams(location.search).get('occasion');
+  const initial = [...occasions.children].find((button) => button.dataset.occasion === requested)
+    || occasions.querySelector('[aria-pressed="true"]');
+  selectOccasion(initial.dataset.occasion);
 }
 
 function initJournal() {

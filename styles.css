@@ -1075,6 +1075,10 @@ html:has(.inside[open]) {
 
 .gifts[data-occasion="baby"] {
   --gift-ratio: 3 / 4;
+  --gift-columns: 5;
+}
+
+.gifts[data-occasion="thanksgiving"] {
   --gift-columns: 3;
 }
 
@@ -1136,7 +1140,7 @@ html:has(.inside[open]) {
   grid-template-columns: repeat(var(--gift-columns), minmax(0, 1fr));
   gap: clamp(0.5rem, 0.9vw, 1rem);
   margin-top: 1rem;
-  max-width: calc(var(--gift-columns) * 5.2rem);
+  max-width: 21rem;
 }
 
 .gift-options button {
@@ -1309,6 +1313,18 @@ html:has(.inside[open]) {
   .gift-copy .text-link {
     justify-self: start;
     margin-top: 0.65rem;
+  }
+}
+
+/* Keep all three occasion names together on narrow screens and tablets. */
+@media (max-width: 415px), (min-width: 741px) and (max-width: 930px) {
+  .choices.gift-occasions {
+    column-gap: 0.5rem;
+    justify-content: space-between;
+  }
+
+  .choices.gift-occasions button {
+    font-size: clamp(0.8125rem, 3.75vw, 0.875rem);
   }
 }
 
